@@ -1,6 +1,175 @@
-@ListToDo_HostAddress = http://localhost:5215
+@host = http://localhost:5215
+@json = application/json
 
-GET {{ListToDo_HostAddress}}/weatherforecast/
-Accept: application/json
+### Swagger / OpenAPI
+GET {{host}}/swagger/v1/swagger.json
+Accept: {{json}}
 
-###
+### Пользователи: получить всех
+GET {{host}}/api/users
+Accept: {{json}}
+
+### Пользователи: получить по ID
+GET {{host}}/api/users/1
+Accept: {{json}}
+
+### Пользователи: создать
+POST {{host}}/api/users
+Content-Type: {{json}}
+
+{
+  "name": "Анна Сидорова",
+  "email": "anna.sidorova@example.com"
+}
+
+### Пользователи: обновить (подставьте нужный ID)
+PUT {{host}}/api/users/6
+Content-Type: {{json}}
+
+{
+  "name": "Анна Сидорова-Обновлённая",
+  "email": "anna.sidorova@example.com"
+}
+
+### Пользователи: удалить (подставьте нужный ID)
+DELETE {{host}}/api/users/6
+
+### Пользователи: ошибка валидации
+POST {{host}}/api/users
+Content-Type: {{json}}
+
+{
+  "name": "",
+  "email": "not-an-email"
+}
+
+### Пользователи: конфликт email
+POST {{host}}/api/users
+Content-Type: {{json}}
+
+{
+  "name": "Дубликат",
+  "email": "alexey.ivanov@example.com"
+}
+
+### Списки задач: получить все
+GET {{host}}/api/todolists
+Accept: {{json}}
+
+### Списки задач: получить по ID
+GET {{host}}/api/todolists/1
+Accept: {{json}}
+
+### Списки задач: создать для пользователя 5
+POST {{host}}/api/todolists
+Content-Type: {{json}}
+
+{
+  "title": "Новый список",
+  "userId": 5
+}
+
+### Списки задач: обновить (подставьте нужный ID)
+PUT {{host}}/api/todolists/6
+Content-Type: {{json}}
+
+{
+  "title": "Обновлённый список",
+  "userId": 2
+}
+
+### Списки задач: удалить (подставьте нужный ID)
+DELETE {{host}}/api/todolists/6
+
+### Списки задач: пользователь не найден
+POST {{host}}/api/todolists
+Content-Type: {{json}}
+
+{
+  "title": "Список без владельца",
+  "userId": 999999
+}
+
+### Задачи: получить все с тегами
+GET {{host}}/api/todoitems
+Accept: {{json}}
+
+### Задачи: получить по ID
+GET {{host}}/api/todoitems/1
+Accept: {{json}}
+
+### Задачи: создать с тегами 2 и 5
+POST {{host}}/api/todoitems
+Content-Type: {{json}}
+
+{
+  "title": "Новая задача",
+  "description": "Описание новой задачи",
+  "isCompleted": false,
+  "todoListId": 5,
+  "tagIds": [2, 5]
+}
+
+### Задачи: обновить и заменить теги (подставьте нужный ID)
+PUT {{host}}/api/todoitems/6
+Content-Type: {{json}}
+
+{
+  "title": "Обновлённая задача",
+  "description": "Новое описание",
+  "isCompleted": true,
+  "todoListId": 2,
+  "tagIds": [1, 3, 4]
+}
+
+### Задачи: удалить (подставьте нужный ID)
+DELETE {{host}}/api/todoitems/6
+
+### Задачи: несуществующий тег
+POST {{host}}/api/todoitems
+Content-Type: {{json}}
+
+{
+  "title": "Задача с несуществующим тегом",
+  "todoListId": 1,
+  "tagIds": [999999]
+}
+
+### Теги: получить все
+GET {{host}}/api/tags
+Accept: {{json}}
+
+### Теги: получить по ID
+GET {{host}}/api/tags/1
+Accept: {{json}}
+
+### Теги: создать
+POST {{host}}/api/tags
+Content-Type: {{json}}
+
+{
+  "name": "Новый тег"
+}
+
+### Теги: обновить (подставьте нужный ID)
+PUT {{host}}/api/tags/6
+Content-Type: {{json}}
+
+{
+  "name": "Обновлённый тег"
+}
+
+### Теги: удалить (подставьте нужный ID)
+DELETE {{host}}/api/tags/6
+
+### Теги: конфликт имени
+POST {{host}}/api/tags
+Content-Type: {{json}}
+
+{
+  "name": "Работа"
+}
+
+### Ошибка 404
+GET {{host}}/api/todoitems/999999
+Accept: {{json}}
